@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intelligent Form Auto-Filler</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- ── Header ──────────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Form Auto-Filler</span>
+      </div>
+      <p class="header-sub">Upload a document — we'll fill the form for you</p>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- ── Step 1: Upload ──────────────────────────────────────── -->
+    <section class="card upload-card" id="section-upload">
+      <div class="card-header">
+        <span class="step-badge">1</span>
+        <h2>Upload Document</h2>
+      </div>
+      <p class="card-desc">
+        Supported formats: <strong>PDF, DOCX, PNG, JPG, JPEG</strong> — up to 16 MB
+      </p>
+
+      <!-- Drop zone -->
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">📄</div>
+        <p class="drop-primary">Drag &amp; drop your file here</p>
+        <p class="drop-secondary">or</p>
+        <label class="btn btn-outline" for="fileInput">Browse files</label>
+        <input type="file" id="fileInput" accept=".pdf,.docx,.png,.jpg,.jpeg" hidden />
+      </div>
+
+      <!-- File preview -->
+      <div class="file-preview hidden" id="filePreview">
+        <span class="file-icon" id="fileIcon">📄</span>
+        <div class="file-meta">
+          <p class="file-name" id="fileName">—</p>
+          <p class="file-size" id="fileSize">—</p>
+        </div>
+        <button class="btn-icon" id="clearFile" title="Remove file">✕</button>
+      </div>
+
+      <!-- Sample documents -->
+      <div class="samples">
+        <p class="samples-label">Try a sample:</p>
+        <div class="sample-btns">
+          <button class="btn btn-ghost btn-sm" onclick="loadSample('sample_resume.pdf')">📄 Resume PDF</button>
+          <button class="btn btn-ghost btn-sm" onclick="loadSample('sample_profile.docx')">📝 Profile DOCX</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-wide" id="btnExtract" disabled>
+        <span class="btn-label">Extract &amp; Fill Form</span>
+        <span class="btn-spinner hidden" id="spinnerExtract"></span>
+      </button>
+
+      <!-- Error -->
+      <div class="alert alert-error hidden" id="uploadError"></div>
+    </section>
+
+    <!-- ── Step 2: Form ─────────────────────────────────────────── -->
+    <section class="card form-card hidden" id="section-form">
+      <div class="card-header">
+        <span class="step-badge">2</span>
+        <h2>Review &amp; Edit</h2>
+      </div>
+      <p class="card-desc">
+        Fields auto-populated from your document. Edit anything that needs correcting.
+      </p>
+
+      <div class="extraction-note" id="extractionNote"></div>
+
+      <div class="form-grid" id="formGrid">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-outline" id="btnReset">← Upload Another</button>
+        <button class="btn btn-primary" id="btnSubmit">Submit Form ✓</button>
+      </div>
+    </section>
+
+    <!-- ── Step 3: Confirmation ──────────────────────────────────── -->
+    <section class="card confirm-card hidden" id="section-confirm">
+      <div class="card-header">
+        <span class="step-badge success">✓</span>
+        <h2>Submitted!</h2>
+      </div>
+      <p class="card-desc">Your form has been submitted with the following data:</p>
+
+      <div class="submitted-data" id="submittedData"></div>
+
+      <button class="btn btn-outline btn-wide" id="btnStartOver">Start Over</button>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Powered by Claude AI · Intelligent Form Auto-Filler</p>
+  </footer>
+
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
